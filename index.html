@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<title>MS Hook Generator</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef1f7;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 30px;
+  margin-top: 50px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 32px;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+textarea {
+  width: 100%;
+  height: 160px;
+  padding: 15px;
+  border: 2px solid #222;
+  border-radius: 10px;
+  font-size: 16px;
+  resize: none;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 15px;
+  background: #2b59ff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #1b44d1;
+}
+
+.output-box {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 25px;
+  border: 1px solid #ddd;
+}
+
+.hook {
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #f7f7f7;
+  border-radius: 6px;
+  font-size: 17px;
+  border-left: 4px solid #2b59ff;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>MS Hook Generator</h1>
+  <div class="subtitle">Paste your wording and get perfect 5-word hooks instantly</div>
+
+  <textarea id="textInput" placeholder="Paste your wording here..."></textarea>
+
+  <button onclick="generateHooks()">Generate Hooks</button>
+
+  <div id="results" class="output-box"></div>
+</div>
+
+<script>
+async function generateHooks() {
+  const text = document.getElementById("textInput").value.trim();
+  if (!text) return alert("Please enter some wording.");
+
+  const res = await fetch("/api/generate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ text })
+  });
+
+  const data = await res.json();
+  const box = document.getElementById("results");
+  box.innerHTML = "";
+
+  data.hooks.forEach(hook => {
+    const div = document.createElement("div");
+    div.className = "hook";
+    div.textContent = hook;
+    box.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
